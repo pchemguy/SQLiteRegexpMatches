@@ -76,10 +76,13 @@ Use a SQLite source tree containing the [November 16, 2026 regexp update](https:
 ```text
 SQLite amalgamation, including JSON
 stock ext/misc/regexp.c
+generated misc_ext_init.c
 src/regexpmatches.c
 ```
 
 The stock stage prepares `regexp.c` and generates `misc_ext_init.c`. The [RegexpMatches hook](sqlite_ext_regexpmatches.bat) adds `sqlite3RegexpmatchesInit()` to that dispatcher and appends `regexpmatches.c` to `EXTRA_SRC`. On each new connection, `sqlite3ExtraAutoExtInit()` calls the stock initializer for `regexp()`, `regexpi()` and the `REGEXP` operator, and the project initializer registers the two match-array functions. Applications use them directly when linked to the resulting SQLite library.
+
+The [initializer patcher](tool/patch_sqlite_misc_autoext.tcl) preserves the stock registrations when the project hook runs. Its `SQLITE_AUTOEXT_LIST` macro includes both `"regexp",` and `"regexpmatches",` under their respective guards. In a build that also bundles [InfoSchema](https://github.com/pchemguy/SQLiteInfoSchema#autoexts-optional), `information_schema.autoexts` lists both names.
 
 ## Build on Windows with MSVC
 
