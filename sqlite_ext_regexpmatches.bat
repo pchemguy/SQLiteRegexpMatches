@@ -68,7 +68,7 @@ endlocal & exit /b 0
 
 set "SECTION=EXTRA_SRC_THIRD"
 
-set OPT_XTRA=%OPT_XTRA% -DSQLITE_ENABLE_REGEXPMATCHES
+set "OPT_XTRA=%OPT_XTRA% -DSQLITE_ENABLE_REGEXPMATCHES"
 
 set SOURCES=^
     "%CACHEDIR%\SQLiteRegexpMatches\src\regexpmatches.c"
